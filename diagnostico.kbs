@@ -1,0 +1,138 @@
+Asks
+ASK Pregunta_a :
+      '?La sintomatologia inicial corresponde a?'
+  DOMAIN 
+       'Dolor de cabeza',
+       'Temperatura mayor a 37 grados',
+       'Escalofrios'
+  BECAUSE
+   'Porque estoy tratando de investigar que afeccion es la que posee /n/n',
+   'en base a los sintomas diagnosticamos que enfermedad posee y brindamos /n/n',
+   'su tratamiento.'
+
+ASK Pregunta_b :
+      '?Al cabo de 48 horas la sintomatologia corresponde a?'
+  DOMAIN 
+        'Estornudos',
+        'Secrecion nasal',
+        'Tos seca'
+  BECAUSE
+   'Porque estoy tratando de investigar que afeccion es la que posee /n/n',
+   'en base a los sintomas diagnosticamos que enfermedad posee y brindamos /n/n',
+   'su tratamiento.'
+
+ASK Pregunta_c :
+      '?Al cabo de una semana la sintomatologia se representa por?'
+  DOMAIN 
+        'Tos rapida y la respiracion forzada',
+        'Vomitos durante o despuus de los accesos de tos',
+        'Dolor en el pecho al respirar o toser'
+  BECAUSE
+   'Porque estoy tratando de investigar que afeccion es la que posee /n/n',
+   'en base a los sintomas diagnosticamos que enfermedad posee y brindamos /n/n',
+   'su tratamiento.'
+
+RULES
+RULE 1
+IF(Pregunta_a = 'Dolor de cabeza')   AND
+  (Pregunta_b = 'Estornudos')        AND
+  (Pregunta_c = 'Vomitos durante o despuus de los accesos de tos')
+
+THEN
+    
+      Resumen:= 'Si'
+ACTIONS
+    DISPLAY
+          'La enfermedad detectada es Gripe. La gripe es una infecci?n v?rica/n/n', 
+          'que afecta principalmente a la nariz, la garganta, los bronquios/n/n', 
+          'y, ocasionalmente, los pulmones. /n/n',
+          'Cuando est? enfermo, reduzca su contacto con otras personas./n/n',
+          'C?brase la boca y la nariz al toser o estornudar. Adem?s,/n/n',
+          'mant?ngase hidratado y descansado, y evite los productos con alcohol\n\n',
+          'o cafe?na.'
+      BECAUSE
+        'Debe responder el cuestionario: /n',
+        '  1.- ',Pregunta_a.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee?:/n',
+        '  ',Pregunta_a,'./n',
+        '  2.- ',Pregunta_b.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee:/n',
+        '  ',Pregunta_b,'./n',
+        '  3.- ',Pregunta_c.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee?:/n',
+        '  ',Pregunta_c,'.'
+           END;
+RULE 2
+IF(Pregunta_a = 'Temperatura mayor a 37 grados')   AND
+  (Pregunta_b = 'Tos seca')   AND
+  (Pregunta_c = 'Tos rapida y la respiracion forzada')
+
+THEN
+    Enfermedad := 'Tosferina'
+ACTIONS
+ DISPLAY
+          'La enfermedad detectada es Tosferina . La tos ferina (pertusis) es una infecci?n/n/n', 
+          'de las v?as respiratorias sumamente contagiosa. Se trata con antibi?ticos y el/n/n', 
+          'tratamiento en las primeras etapas es muy importante./n/n',
+          'Mantenga la casa libre de agentes irritantes que pudieran desencadenar la tos,/n/n',
+          'tales como humo, polvo y vapores de sustancias qu?micas./n/n',
+          'L?vese bien las manos.\n\n',
+          'Aliente al paciente a que tome mucho l?quido'
+      BECAUSE
+        'Debe responder el cuestionario: /n',
+        '  1.- ',Pregunta_a.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee?:/n',
+        '  ',Pregunta_a,'./n',
+        '  2.- ',Pregunta_b.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee:/n',
+        '  ',Pregunta_b,'./n',
+        '  3.- ',Pregunta_c.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee?:/n',
+        '  ',Pregunta_c,'.'
+           END;
+RULE 3
+IF(Pregunta_a = 'Escalofrios')   AND
+  (Pregunta_b = 'Secrecion nasal')   AND
+  (Pregunta_c = 'Dolor en el pecho al respirar o toser')
+
+THEN
+    Enfermedad := 'Neumonia'
+ACTIONS
+      DISPLAY
+          'La enfermedad detectada es Neumonia. La neumon?a es una infecci?n que inflama/n/n', 
+          'los sacos a?reos de uno o ambos pulmones. El tratamiento para la neumon?a/n/n', 
+          'implica la cura de la infecci?n y la prevenci?n de complicaciones./n/n',
+          'Antibi?ticos. Estos medicamentos se usan para el tratamiento de la neumon?a bacteriana./n/n',
+          'Medicamentos para la tos. Estos medicamentos pueden usarse para calmar la tos a fin/n/n',
+          'de que puedas descansar.\n\n',
+          'Antifebriles/analg?sicos. Posiblemente tomes estos seg?n lo necesites para aliviar/n/n',
+          ' la fiebre y el malestar.'
+      BECAUSE
+        'Debe responder el cuestionario: /n',
+        '  1.- ',Pregunta_a.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee?:/n',
+        '  ',Pregunta_a,'./n',
+        '  2.- ',Pregunta_b.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee:/n',
+        '  ',Pregunta_b,'./n',
+        '  3.- ',Pregunta_c.Ask,'/n',
+        'En este experimento usted observ? que sintomas posee?:/n',
+        '  ',Pregunta_c,'.'
+           END;
+Rule 4
+    IF Enfermedad = UNKNOWN
+      THEN
+        Resumen := 'Si'
+      ACTIONS
+        DISPLAY
+          ' Lo lamento pero me ha sido imposible identificar la/n',
+          'enfermedad. Visite su centro medico mas cercano'
+          
+    END;
+
+ ACTIONS
+  RESET ALL
+  FIND  Enfermedad
+  FIND  Resumen
+
+END.
